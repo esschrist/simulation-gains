@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Santé Pour Tous - Simulateur</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { color: #2e7d32; text-align: center; }
+        label { display: block; margin-top: 10px; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; }
+        button { width: 100%; background: #2e7d32; color: white; border: none; padding: 15px; margin-top: 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .result { margin-top: 20px; padding: 15px; background: #e8f5e9; border-left: 5px solid #2e7d32; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Simulation de Gains<br><small>VISION SANTE POUR TOUS</small></h2>
+    
+    <label>Votre Pack Actuel :</label>
+    <select id="monPack">
+        <option value="basic">BASIC</option>
+        <option value="premium">PREMIUM</option>
+        <option value="elite">ELITE</option>
+    </select>
+
+    <label>Nombre de parrainages directs :</label>
+    <input type="number" id="nbDirect" placeholder="Ex: 2" min="0">
+
+    <label>Nombre de paires (Equilibre G/D) :</label>
+    <input type="number" id="nbPaires" placeholder="Ex: 5" min="0">
+
+    <button onclick="calculerGains()">Calculer mes revenus estimés</button>
+
+    <div id="resultat" class="result" style="display:none;">
+        Total estimé : <span id="total">0</span> $
+    </div>
+</div>
+
+<script>
+    function calculerGains() {
+        // Valeurs fictives à adapter selon le plan Dynace Global exact
+        const bonusParrainage = 30; // Exemple : 30$ par direct
+        const bonusPaire = 15;      // Exemple : 15$ par paire
+
+        let directs = document.getElementById('nbDirect').value;
+        let paires = document.getElementById('nbPaires').value;
+
+        let total = (directs * bonusParrainage) + (paires * bonusPaire);
+
+        document.getElementById('total').innerText = total;
+        document.getElementById('resultat').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
